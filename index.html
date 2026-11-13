@@ -2,95 +2,659 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Type Speed Test | Real-time WPM & Accuracy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>FlashType — Type at the Speed of Thought</title>
+    
+    <!-- Meta & Branding -->
+    <meta name="description" content="FlashType — Type at the speed of thought. Benchmark your typing speed with real-time analytics, live WPM dynamics, and modern liquid glass feedback. Speed Meets Precision.">
+    <meta name="keywords" content="FlashType, typing test, speed typing, wpm test, typing speed test, typing practice, liquid glass ui">
+    <meta name="author" content="FlashType">
+    <meta name="theme-color" content="#08090d">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="./">
+    <meta property="og:title" content="FlashType — Type at the Speed of Thought">
+    <meta property="og:description" content="Speed meets precision. Benchmark your typing speed with real-time analytics and liquid glass feedback.">
+    <meta property="og:image" content="assets/branding/flashtype-logo-primary.svg">
+    <meta property="og:site_name" content="FlashType">
+    
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="FlashType — Type at the Speed of Thought">
+    <meta name="twitter:description" content="Type at the speed of thought. Precision typing analytics, live WPM dynamics, and responsive liquid glass aesthetics.">
+    <meta name="twitter:image" content="assets/branding/flashtype-logo-primary.svg">
+
+    <!-- Favicon & Icons -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <!-- Fonts & Stylesheet -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <!-- Background Animation -->
-    <div class="bg-animation" id="bgAnimation"></div>
+<body class="dark-theme">
+    <!-- Ambient Liquid Glass Background Lighting -->
+    <div class="ambient-background" aria-hidden="true">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+        <div class="ambient-orb orb-3"></div>
+        <div class="ambient-mesh"></div>
+    </div>
 
-    <!-- Main Container -->
-    <div class="container">
-        <!-- Theme Toggle -->
-        <div class="theme-toggle" id="themeToggle">
-            <div class="theme-toggle-ball"></div>
-        </div>
+    <!-- Floating Background Particles (Preserved Engine Element) -->
+    <div class="bg-animation" id="bgAnimation" aria-hidden="true"></div>
 
-        <!-- Title -->
-        <h1 class="title">Typing Speed Test ⌨️</h1>
-
-        <!-- Difficulty Selector -->
-        <div class="difficulty-selector">
-            <button class="difficulty-btn" data-level="easy">Easy</button>
-            <button class="difficulty-btn active" data-level="medium">Medium</button>
-            <button class="difficulty-btn" data-level="hard">Hard</button>
-        </div>
-
-        <!-- Stats Bar -->
-        <div class="stats-bar">
-            <div class="stat-item">
-                <div class="stat-label">Timer</div>
-                <div class="stat-value" id="timer">00:00</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-label">WPM</div>
-                <div class="stat-value" id="wpm">0</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-label">Accuracy</div>
-                <div class="stat-value" id="accuracy">100%</div>
-            </div>
-        </div>
-
-        <!-- Progress Bar -->
-        <div class="progress-container">
-            <div class="progress-bar" id="progressBar"></div>
-        </div>
-
-        <!-- Sentence Display -->
-        <div class="sentence-display" id="sentenceDisplay"></div>
-
-        <!-- Typing Input -->
-        <textarea 
-            class="typing-input" 
-            id="typingInput" 
-            placeholder="Click here and start typing..."
-            rows="3"
-        ></textarea>
-
-        <!-- Results Section -->
-        <div class="results-section" id="resultsSection">
-            <h2 class="results-title">🎉 Test Complete!</h2>
-            <div class="results-grid">
-                <div class="result-item">
-                    <div class="result-label">Final WPM</div>
-                    <div class="result-value" id="finalWpm">0</div>
+    <!-- Liquid Glass Navigation Header -->
+    <header class="glass-navbar">
+        <div class="nav-content">
+            <div class="brand" id="brandLogo" title="FlashType Home">
+                <div class="brand-glyph" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+                        <defs>
+                            <linearGradient id="navBoltGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#38bdf8" />
+                                <stop offset="50%" stop-color="#00f0ff" />
+                                <stop offset="100%" stop-color="#a855f7" />
+                            </linearGradient>
+                        </defs>
+                        <rect x="6" y="7" width="52" height="48" rx="14" fill="rgba(56, 189, 248, 0.12)" stroke="var(--accent-primary)" stroke-width="2.5" />
+                        <rect x="11" y="11" width="42" height="40" rx="10" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" fill="none" />
+                        <path d="M 37 6 L 18 31 H 30 L 25 58 L 47 26 H 34 Z" fill="url(#navBoltGrad)" />
+                    </svg>
                 </div>
-                <div class="result-item">
-                    <div class="result-label">Accuracy</div>
-                    <div class="result-value" id="finalAccuracy">0%</div>
-                </div>
-                <div class="result-item">
-                    <div class="result-label">Time Taken</div>
-                    <div class="result-value" id="finalTime">00:00</div>
+                <div class="brand-text">
+                    <span class="brand-title"><span class="brand-flash">Flash</span><span class="brand-type">Type</span></span>
+                    <span class="brand-badge" title="Type at the Speed of Thought">⚡ SPEED</span>
                 </div>
             </div>
-            <button class="restart-btn" id="restartBtn">Restart Test 🔄</button>
-        </div>
 
-        <!-- Leaderboard -->
-        <div class="leaderboard">
-            <h3 class="leaderboard-title">🏆 Top 5 Scores</h3>
-            <ul class="leaderboard-list" id="leaderboardList">
-                <li class="leaderboard-item">
-                    <span class="leaderboard-rank">#1</span>
-                    <span>No scores yet</span>
-                    <span class="leaderboard-score">- WPM</span>
-                </li>
-            </ul>
+            <nav class="nav-links">
+                <button class="nav-btn active" id="navTestBtn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    <span>Test</span>
+                </button>
+                <button class="nav-btn" id="navPracticeBtn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                    <span>Practice</span>
+                </button>
+                <button class="nav-btn" id="navStatsBtn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                    <span>Analytics</span>
+                </button>
+                <button class="nav-btn" id="navLeaderboardBtn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <span>Leaderboard</span>
+                </button>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="icon-btn" id="toggleKeyboardQuickBtn" title="Toggle Virtual Keyboard (Alt + K)" aria-label="Toggle Keyboard">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect><line x1="6" y1="8" x2="6.01" y2="8"></line><line x1="10" y1="8" x2="10.01" y2="8"></line><line x1="14" y1="8" x2="14.01" y2="8"></line><line x1="18" y1="8" x2="18.01" y2="8"></line><line x1="6" y1="12" x2="6.01" y2="12"></line><line x1="10" y1="12" x2="10.01" y2="12"></line><line x1="14" y1="12" x2="14.01" y2="12"></line><line x1="18" y1="12" x2="18.01" y2="12"></line><line x1="7" y1="16" x2="17" y2="16"></line></svg>
+                </button>
+                <button class="icon-btn" id="openSettingsBtn" title="Test & Interface Settings" aria-label="Settings">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                </button>
+                <button class="theme-toggle" id="themeToggle" title="Toggle Light / Dark Mode" aria-label="Toggle Theme">
+                    <div class="theme-toggle-track">
+                        <svg class="sun-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                        <svg class="moon-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                        <div class="theme-toggle-ball"></div>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Application Wrapper -->
+    <main class="app-main">
+        <div class="main-container">
+            <!-- Header Title -->
+            <div class="title-container">
+                <h1 class="title"><span class="hero-brand-flash">Flash</span><span class="hero-brand-type">Type</span></h1>
+                <p class="subtitle">Type at the Speed of Thought. <span class="subtitle-badge">Speed Meets Precision</span></p>
+            </div>
+
+            <!-- Floating Liquid Glass Config Bar -->
+            <section class="glass-card config-bar-card" id="configBarCard">
+                <div class="control-panel">
+                    <!-- Mode Selector -->
+                    <div class="pill-group mode-selector">
+                        <button class="pill-btn mode-btn active" data-mode="time">
+                            <span class="btn-icon">⏱</span>
+                            <span>time</span>
+                        </button>
+                        <button class="pill-btn mode-btn" data-mode="words">
+                            <span class="btn-icon">📝</span>
+                            <span>words</span>
+                        </button>
+                        <button class="pill-btn mode-btn" data-mode="quote">
+                            <span class="btn-icon">💬</span>
+                            <span>quote</span>
+                        </button>
+                        <button class="pill-btn mode-btn" data-mode="custom">
+                            <span class="btn-icon">✏️</span>
+                            <span>custom</span>
+                        </button>
+                    </div>
+
+                    <div class="config-divider" aria-hidden="true"></div>
+
+                    <!-- Mode Sub-options -->
+                    <div class="sub-selector-container">
+                        <!-- Time Options -->
+                        <div class="sub-options active" id="timeOptions">
+                            <button class="sub-btn" data-time="15">15</button>
+                            <button class="sub-btn active" data-time="30">30</button>
+                            <button class="sub-btn" data-time="60">60</button>
+                            <button class="sub-btn" data-time="120">120</button>
+                            <button class="sub-btn" data-time="custom">custom</button>
+                        </div>
+
+                        <!-- Words Options -->
+                        <div class="sub-options" id="wordsOptions">
+                            <button class="sub-btn" data-words="10">10</button>
+                            <button class="sub-btn active" data-words="25">25</button>
+                            <button class="sub-btn" data-words="50">50</button>
+                            <button class="sub-btn" data-words="100">100</button>
+                            <button class="sub-btn" data-words="custom">custom</button>
+                        </div>
+
+                        <!-- Quote Options -->
+                        <div class="sub-options" id="quoteOptions">
+                            <button class="sub-btn active" data-quote-len="all">all</button>
+                            <button class="sub-btn" data-quote-len="short">short</button>
+                            <button class="sub-btn" data-quote-len="medium">medium</button>
+                            <button class="sub-btn" data-quote-len="long">long</button>
+                        </div>
+
+                        <!-- Custom Options -->
+                        <div class="sub-options" id="customOptions">
+                            <button class="sub-btn active" id="openCustomModalBtn">change text</button>
+                        </div>
+                    </div>
+
+                    <div class="config-divider" aria-hidden="true"></div>
+
+                    <!-- Modifier Toggles -->
+                    <div class="pill-group modifier-toggles">
+                        <button class="pill-btn toggle-btn" id="togglePunctuation" title="Toggle punctuation">
+                            <span class="toggle-symbol">@</span>
+                            <span>punctuation</span>
+                        </button>
+                        <button class="pill-btn toggle-btn" id="toggleNumbers" title="Toggle numbers">
+                            <span class="toggle-symbol">#</span>
+                            <span>numbers</span>
+                        </button>
+                    </div>
+
+                    <div class="config-divider" aria-hidden="true"></div>
+
+                    <!-- Difficulty Selector -->
+                    <div class="pill-group difficulty-selector">
+                        <button class="pill-btn difficulty-btn" data-level="easy">easy</button>
+                        <button class="pill-btn difficulty-btn active" data-level="medium">medium</button>
+                        <button class="pill-btn difficulty-btn" data-level="hard">hard</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Real-time Stats Floating Bar -->
+            <section class="stats-glass-bar" id="statsBar">
+                <div class="stat-pill timer-pill">
+                    <span class="stat-label">TIME</span>
+                    <span class="stat-value" id="timer">00:30</span>
+                </div>
+                <div class="stat-pill">
+                    <span class="stat-label">WPM</span>
+                    <span class="stat-value highlight-accent" id="wpm">0</span>
+                </div>
+                <div class="stat-pill">
+                    <span class="stat-label">RAW</span>
+                    <span class="stat-value" id="rawWpm">0</span>
+                </div>
+                <div class="stat-pill">
+                    <span class="stat-label">ACCURACY</span>
+                    <span class="stat-value" id="accuracy">100%</span>
+                </div>
+                <div class="stat-pill">
+                    <span class="stat-label">ERRORS</span>
+                    <span class="stat-value text-error" id="errorsCount">0</span>
+                </div>
+            </section>
+
+            <!-- Test Progress Indicator -->
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <!-- Typing Interface Section (Main Visual Focus) -->
+            <section class="typing-workspace" id="typingWorkspace">
+                <div class="typing-glass-surface font-family-jetbrains" id="typingSurface">
+                    <!-- Smooth Liquid Caret -->
+                    <div class="liquid-caret caret-line" id="liquidCaret" aria-hidden="true"></div>
+
+                    <!-- Monospaced Sentence Display -->
+                    <div class="sentence-display font-size-md" id="sentenceDisplay" tabindex="0">
+                        <!-- Spans dynamically injected by script.js -->
+                    </div>
+
+                    <!-- Keyboard Input (Hidden seamless textarea preserving all original events) -->
+                    <textarea 
+                        class="typing-input" 
+                        id="typingInput" 
+                        placeholder="Click here and start typing..."
+                        rows="1"
+                        autocomplete="off"
+                        autocorrect="off"
+                        autocapitalize="off"
+                        spellcheck="false"
+                    ></textarea>
+
+                    <!-- Focus Prompt Overlay -->
+                    <div class="focus-notice" id="focusNotice">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                        <span>Click or start typing to focus</span>
+                    </div>
+
+                    <!-- Pause Notice Overlay -->
+                    <div class="pause-notice" id="pauseNotice" style="display: none;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                        <span>Test Paused — Click or press any key to resume</span>
+                    </div>
+                </div>
+
+                <!-- Virtual Keyboard Visualization (Optional Toggle) -->
+                <div class="virtual-keyboard-wrapper" id="virtualKeyboardWrapper" style="display: none;">
+                    <div class="virtual-keyboard-header">
+                        <span class="vk-title">Virtual Keyboard & Live Keystroke Heatmap</span>
+                        <div class="vk-actions">
+                            <span class="vk-legend correct-tag">● Correct</span>
+                            <span class="vk-legend error-tag">● Mistyped</span>
+                            <button class="vk-toggle-btn" id="closeKeyboardBtn">Hide</button>
+                        </div>
+                    </div>
+                    <div class="virtual-keyboard" id="virtualKeyboard">
+                        <!-- Injected by script.js -->
+                    </div>
+                </div>
+
+                <!-- Quick Restart Shortcut & Action -->
+                <div class="workspace-actions">
+                    <button class="liquid-restart-btn" id="restartBtn" title="Restart Test (Esc)">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+                        </svg>
+                        <span>Restart Test</span>
+                        <span class="shortcut-tag">Esc</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Results Section with Interactive WPM Graph & Performance Analytics -->
+            <section class="results-section glass-card" id="resultsSection">
+                <div class="results-header">
+                    <div class="results-badge">TEST COMPLETED</div>
+                    <h2 class="results-title">Performance Analytics</h2>
+                </div>
+
+                <div class="results-hero">
+                    <div class="hero-metric">
+                        <span class="hero-label">Net WPM</span>
+                        <span class="hero-value" id="finalWpm">0</span>
+                    </div>
+                    <div class="hero-metric">
+                        <span class="hero-label">Accuracy</span>
+                        <span class="hero-value" id="finalAccuracy">0%</span>
+                    </div>
+                    <div class="hero-metric">
+                        <span class="hero-label">Raw WPM</span>
+                        <span class="hero-value" id="finalRawWpm">0</span>
+                    </div>
+                    <div class="hero-metric">
+                        <span class="hero-label">Consistency</span>
+                        <span class="hero-value highlight-accent" id="finalConsistency">100%</span>
+                    </div>
+                </div>
+
+                <!-- WPM Performance Graph Container -->
+                <div class="chart-glass-container">
+                    <div class="chart-header">
+                        <span class="chart-title">WPM & Error Dynamics Over Time</span>
+                        <div class="chart-legend">
+                            <span class="legend-item"><span class="legend-color net-color"></span> Net WPM</span>
+                            <span class="legend-item"><span class="legend-color raw-color"></span> Raw WPM</span>
+                            <span class="legend-item"><span class="legend-color error-color"></span> Error</span>
+                        </div>
+                    </div>
+                    <div class="canvas-wrapper">
+                        <canvas id="wpmChartCanvas" width="760" height="230"></canvas>
+                    </div>
+                </div>
+
+                <!-- Comprehensive Analytics Grid -->
+                <div class="results-grid">
+                    <div class="result-glass-item">
+                        <span class="result-label">Test Duration</span>
+                        <span class="result-value" id="finalTime">00:00</span>
+                    </div>
+                    <div class="result-glass-item">
+                        <span class="result-label">Correct Characters</span>
+                        <span class="result-value text-correct" id="finalCorrectChars">0</span>
+                    </div>
+                    <div class="result-glass-item">
+                        <span class="result-label">Incorrect Characters</span>
+                        <span class="result-value text-error" id="finalIncorrectChars">0</span>
+                    </div>
+                    <div class="result-glass-item">
+                        <span class="result-label">Extra Characters</span>
+                        <span class="result-value" id="finalExtraChars">0</span>
+                    </div>
+                    <div class="result-glass-item">
+                        <span class="result-label">Corrected Errors</span>
+                        <span class="result-value" id="finalCorrectedErrors">0</span>
+                    </div>
+                    <div class="result-glass-item">
+                        <span class="result-label">Uncorrected Errors</span>
+                        <span class="result-value text-error" id="finalUncorrectedErrors">0</span>
+                    </div>
+                </div>
+
+                <!-- Top Mistyped Keys Analysis -->
+                <div class="mistyped-keys-box" id="mistypedKeysBox" style="display: none;">
+                    <span class="mistyped-title">Most Frequent Key Typos:</span>
+                    <div class="mistyped-badges" id="mistypedBadges"></div>
+                </div>
+
+                <div class="results-actions">
+                    <button class="liquid-btn primary-btn" id="resultsRestartBtn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                        <span>Take Another Test</span>
+                    </button>
+                    <button class="liquid-btn secondary-btn" id="shareResultBtn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                        <span>Share Result</span>
+                    </button>
+                    <button class="liquid-btn secondary-btn" id="exportResultCsvBtn" title="Export this result as CSV">
+                        <span>Export CSV</span>
+                    </button>
+                    <button class="liquid-btn secondary-btn" id="exportResultJsonBtn" title="Export this result as JSON">
+                        <span>Export JSON</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Personal Records & Historical Analytics Dashboard -->
+            <section class="personal-records-section glass-card" id="personalRecordsSection">
+                <div class="card-header">
+                    <div class="header-icon record-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+                    </div>
+                    <div class="header-text-wrap">
+                        <h3 class="card-title">Personal Records & History</h3>
+                        <p class="card-sub">All-time bests and performance history stored in your local browser</p>
+                    </div>
+                    <div class="card-header-actions">
+                        <button class="small-pill-btn" id="exportAllHistoryBtn">Export History</button>
+                        <button class="small-pill-btn danger-pill" id="clearHistoryBtn">Clear History</button>
+                    </div>
+                </div>
+
+                <!-- Personal Bests Grid -->
+                <div class="records-grid">
+                    <div class="record-stat-box">
+                        <span class="record-label">PEAK SPEED</span>
+                        <span class="record-number highlight-accent" id="recordBestWpm">0 <small>WPM</small></span>
+                    </div>
+                    <div class="record-stat-box">
+                        <span class="record-label">AVERAGE SPEED</span>
+                        <span class="record-number" id="recordAvgWpm">0 <small>WPM</small></span>
+                    </div>
+                    <div class="record-stat-box">
+                        <span class="record-label">PEAK ACCURACY</span>
+                        <span class="record-number" id="recordBestAccuracy">100%</span>
+                    </div>
+                    <div class="record-stat-box">
+                        <span class="record-label">TESTS COMPLETED</span>
+                        <span class="record-number" id="recordTotalTests">0</span>
+                    </div>
+                </div>
+
+                <!-- Recent Test History Table -->
+                <div class="history-table-container">
+                    <table class="glass-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Date</th>
+                                <th>Mode</th>
+                                <th>Difficulty</th>
+                                <th>Net WPM</th>
+                                <th>Accuracy</th>
+                                <th>Consistency</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            <tr>
+                                <td colspan="7" class="empty-table">No tests recorded yet. Complete a test above!</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Leaderboard Card -->
+            <section class="leaderboard-section glass-card" id="leaderboardSection">
+                <div class="card-header">
+                    <div class="header-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>
+                    </div>
+                    <div class="header-text-wrap">
+                        <div class="leaderboard-title-line">
+                            <h3 class="leaderboard-title">Local Top 10 High Scores</h3>
+                            <span class="local-storage-badge" title="Stored purely in browser LocalStorage">🔒 Browser Local</span>
+                        </div>
+                        <p class="leaderboard-sub">Scores are saved strictly to your private device storage, not sent to any server</p>
+                    </div>
+                </div>
+
+                <!-- Filter Tabs for Leaderboard -->
+                <div class="leaderboard-filters pill-group">
+                    <button class="pill-btn sub-btn active" data-filter="all">All Difficulties</button>
+                    <button class="pill-btn sub-btn" data-filter="easy">Easy</button>
+                    <button class="pill-btn sub-btn" data-filter="medium">Medium</button>
+                    <button class="pill-btn sub-btn" data-filter="hard">Hard</button>
+                </div>
+
+                <ul class="leaderboard-list" id="leaderboardList">
+                    <li class="leaderboard-item">
+                        <span class="leaderboard-rank">#1</span>
+                        <span>No scores yet</span>
+                        <span class="leaderboard-score">- WPM</span>
+                    </li>
+                </ul>
+            </section>
+        </div>
+    </main>
+
+    <!-- Liquid Glass Branding Footer -->
+    <footer class="glass-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-glyph" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+                        <rect x="6" y="7" width="52" height="48" rx="14" fill="rgba(56, 189, 248, 0.15)" stroke="var(--accent-primary)" stroke-width="3" />
+                        <path d="M 37 6 L 18 31 H 30 L 25 58 L 47 26 H 34 Z" fill="var(--accent-primary)" />
+                    </svg>
+                </div>
+                <span class="footer-brand-title">FlashType</span>
+                <span class="footer-tagline">Type at the Speed of Thought.</span>
+            </div>
+            <div class="footer-meta">
+                <span class="footer-subtag">Speed Meets Precision</span>
+                <span class="footer-dot">•</span>
+                <span>Private &amp; Client-Side</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Liquid Glass Settings Modal -->
+    <div class="liquid-modal-overlay" id="settingsModal" style="display: none;">
+        <div class="glass-modal-card">
+            <div class="modal-header">
+                <div class="modal-title-wrap">
+                    <div class="modal-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    </div>
+                    <h3 class="modal-title">Preferences & Settings</h3>
+                </div>
+                <button class="modal-close-btn" id="closeSettingsBtn" aria-label="Close Settings">✕</button>
+            </div>
+
+            <div class="modal-body">
+                <!-- Font Family Selection -->
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <span class="setting-name">Font Family</span>
+                        <span class="setting-desc">Choose typography for the typing area</span>
+                    </div>
+                    <div class="setting-control pill-group" id="fontFamilyControl">
+                        <button class="pill-btn sub-btn active" data-font-family="jetbrains">JetBrains</button>
+                        <button class="pill-btn sub-btn" data-font-family="fira">Fira Code</button>
+                        <button class="pill-btn sub-btn" data-font-family="roboto">Roboto</button>
+                        <button class="pill-btn sub-btn" data-font-family="system">System Mono</button>
+                    </div>
+                </div>
+
+                <!-- Font Size Setting -->
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <span class="setting-name">Font Size</span>
+                        <span class="setting-desc">Adjust the typing text scale</span>
+                    </div>
+                    <div class="setting-control pill-group" id="fontSizeControl">
+                        <button class="pill-btn sub-btn" data-font="sm">Small</button>
+                        <button class="pill-btn sub-btn active" data-font="md">Medium</button>
+                        <button class="pill-btn sub-btn" data-font="lg">Large</button>
+                        <button class="pill-btn sub-btn" data-font="xl">XL</button>
+                    </div>
+                </div>
+
+                <!-- Caret Style Setting -->
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <span class="setting-name">Caret Style</span>
+                        <span class="setting-desc">Choose cursor visual presentation</span>
+                    </div>
+                    <div class="setting-control pill-group" id="caretStyleControl">
+                        <button class="pill-btn sub-btn active" data-caret="line">Line</button>
+                        <button class="pill-btn sub-btn" data-caret="underline">Underline</button>
+                        <button class="pill-btn sub-btn" data-caret="block">Block</button>
+                        <button class="pill-btn sub-btn" data-caret="off">Off</button>
+                    </div>
+                </div>
+
+                <!-- Virtual Keyboard Toggle -->
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <span class="setting-name">Virtual Keyboard</span>
+                        <span class="setting-desc">Display visual keyboard with live keystroke feedback</span>
+                    </div>
+                    <div class="setting-control">
+                        <button class="liquid-switch-btn" id="settingKeyboardToggle">
+                            <span class="switch-label">Disabled</span>
+                            <div class="switch-track"><div class="switch-thumb"></div></div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sound Feedback Toggle (Preserved Engine Sound) -->
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <span class="setting-name">Sound Feedback</span>
+                        <span class="setting-desc">Original Web Audio oscillator tones (800Hz / 200Hz)</span>
+                    </div>
+                    <div class="setting-control">
+                        <button class="liquid-switch-btn active" id="settingSoundToggle">
+                            <span class="switch-label">Sound On</span>
+                            <div class="switch-track"><div class="switch-thumb"></div></div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Theme Selection -->
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <span class="setting-name">Visual Theme</span>
+                        <span class="setting-desc">Liquid Glass theme variant</span>
+                    </div>
+                    <div class="setting-control pill-group" id="themeSettingGroup">
+                        <button class="pill-btn sub-btn active" id="setDarkThemeBtn">Dark Glass</button>
+                        <button class="pill-btn sub-btn" id="setLightThemeBtn">Light Glass</button>
+                        <button class="pill-btn sub-btn" id="setOledThemeBtn">AMOLED</button>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
+
+    <!-- Custom Practice Text Modal -->
+    <div class="liquid-modal-overlay" id="customModal" style="display: none;">
+        <div class="glass-modal-card">
+            <div class="modal-header">
+                <div class="modal-title-wrap">
+                    <div class="modal-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                    </div>
+                    <h3 class="modal-title">Custom Practice Text</h3>
+                </div>
+                <button class="modal-close-btn" id="closeCustomModalBtn" aria-label="Close Custom Text Modal">✕</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-desc">Paste or write any custom text you wish to practice:</p>
+                <textarea id="customTextInput" class="glass-textarea" rows="6" placeholder="Paste your practice text here..."></textarea>
+                <div class="modal-footer">
+                    <button class="liquid-btn secondary-btn" id="cancelCustomTextBtn">Cancel</button>
+                    <button class="liquid-btn primary-btn" id="saveCustomTextBtn">Apply & Practice</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Clear History Confirmation Modal -->
+    <div class="liquid-modal-overlay" id="clearHistoryModal" style="display: none;">
+        <div class="glass-modal-card" style="max-width: 440px;">
+            <div class="modal-header">
+                <div class="modal-title-wrap">
+                    <div class="modal-icon text-error">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    </div>
+                    <h3 class="modal-title">Clear Local History?</h3>
+                </div>
+                <button class="modal-close-btn" id="closeClearModalBtn">✕</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-desc">Are you sure you want to delete all personal typing records and history? This action cannot be undone.</p>
+                <div class="modal-footer">
+                    <button class="liquid-btn secondary-btn" id="cancelClearHistoryBtn">Cancel</button>
+                    <button class="liquid-btn primary-btn danger-bg" id="confirmClearHistoryBtn">Yes, Clear History</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="glass-toast" id="glassToast" role="alert" aria-live="polite">
+        <span class="toast-message" id="toastMessage">Result copied to clipboard!</span>
+    </div>
+
+    <!-- Application Logic (Preserved Engine + Analytics) -->
     <script src="script.js"></script>
 </body>
 </html>
