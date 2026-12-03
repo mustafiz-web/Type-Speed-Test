@@ -1,0 +1,184 @@
+/* ==========================================================================
+   FlashType — Live Keyboard Visualizer & Key Heatmap
+   ========================================================================== */
+
+.virtual-keyboard-wrapper {
+    margin-top: 18px;
+    background: var(--surface-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: 16px 20px 18px;
+    animation: slideUp 0.2s ease-out;
+}
+
+.virtual-keyboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.vk-title-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.vk-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: 0.01em;
+}
+
+.vk-mode-switch .sub-btn {
+    padding: 3px 8px;
+    font-size: 0.72rem;
+}
+
+.vk-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.vk-legend {
+    font-size: 0.74rem;
+    font-weight: 500;
+}
+
+.expected-tag { color: var(--accent-primary); }
+.correct-tag { color: var(--correct-color); }
+.error-tag { color: var(--error-color); }
+
+.vk-toggle-btn {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding: 3px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    border: 1px solid var(--border-subtle);
+    transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.vk-toggle-btn:hover {
+    color: var(--text-primary);
+    background: var(--surface-3);
+}
+
+.virtual-keyboard {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    user-select: none;
+}
+
+.vk-row {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+
+.vk-row-fn {
+    margin-bottom: 3px;
+}
+
+.vk-key {
+    flex: 1;
+    max-width: 52px;
+    height: 38px;
+    min-width: 30px;
+    padding: 0 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    box-shadow: inset 0 -2px 0 var(--border-subtle);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: background-color 0.08s ease, transform 0.06s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease;
+    overflow: hidden;
+}
+
+/* Size Variants */
+.vk-size-sm .vk-key { height: 31px; font-size: 0.7rem; }
+.vk-size-sm .vk-key-fn { height: 24px; font-size: 0.62rem; }
+.vk-size-lg .vk-key { height: 44px; font-size: 0.85rem; }
+.vk-size-lg .vk-key-fn { height: 30px; font-size: 0.72rem; }
+
+/* Realistic Key Proportions */
+.vk-key-fn {
+    height: 27px;
+    font-size: 0.68rem;
+    color: var(--text-muted);
+}
+
+.vk-key-wide { font-size: 0.68rem; }
+.vk-key-w15 { flex: 1.5; max-width: 78px; }
+.vk-key-w175 { flex: 1.75; max-width: 92px; }
+.vk-key-w20 { flex: 2.0; max-width: 108px; }
+.vk-key-w225 { flex: 2.25; max-width: 120px; }
+.vk-key-mod { flex: 1.25; max-width: 66px; font-size: 0.66rem; }
+.vk-key-arrow { flex: 0.9; max-width: 44px; font-size: 0.78rem; }
+.vk-key-space { flex: 5.5; max-width: 300px; }
+.vk-label-short { display: none; }
+
+/* Physical Key Press & Release States */
+.vk-key.key-pressed {
+    background: var(--surface-3);
+    color: var(--text-primary);
+    border-color: var(--accent-primary);
+    transform: translateY(1.5px);
+    box-shadow: none;
+}
+
+.vk-key.key-released {
+    border-color: var(--border-strong);
+}
+
+/* Next Expected Character Indicator */
+.vk-key.key-expected {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+    box-shadow: inset 0 -2px 0 var(--accent-primary);
+}
+
+/* Typing Accuracy Feedback */
+.vk-key.key-correct {
+    background: var(--accent-soft) !important;
+    color: var(--correct-color) !important;
+    border-color: var(--correct-color) !important;
+    transform: translateY(1.5px);
+    box-shadow: none;
+}
+
+.vk-key.key-incorrect {
+    background: var(--error-bg) !important;
+    color: var(--error-color) !important;
+    border-color: var(--error-color) !important;
+    transform: translateY(1.5px);
+    box-shadow: none;
+}
+
+/* Key Heatmap Intensities */
+.vk-key.heat-1 { background: rgba(244, 63, 94, 0.10); color: var(--error-color); }
+.vk-key.heat-2 { background: rgba(244, 63, 94, 0.20); color: var(--error-color); }
+.vk-key.heat-3 { background: rgba(244, 63, 94, 0.32); color: var(--error-color); border-color: rgba(244, 63, 94, 0.45); }
+.vk-key.heat-4 { background: rgba(244, 63, 94, 0.50); color: #ffffff; border-color: var(--error-color); font-weight: 700; }
+
+.vk-mobile-note {
+    display: none;
+    margin-top: 8px;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    text-align: center;
+}

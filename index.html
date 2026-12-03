@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
     <title>FlashType — Type at the Speed of Thought</title>
     
     <!-- Meta & Branding -->
     <meta name="description" content="FlashType — Type at the speed of thought. Benchmark your typing speed with real-time analytics, live WPM dynamics, and modern liquid glass feedback. Speed Meets Precision.">
     <meta name="keywords" content="FlashType, typing test, speed typing, wpm test, typing speed test, typing practice, liquid glass ui">
     <meta name="author" content="FlashType">
-    <meta name="theme-color" content="#08090d">
+    <meta name="theme-color" content="#0b0c10" id="metaThemeColor">
     
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="website">
@@ -26,72 +26,52 @@
     <meta name="twitter:image" content="assets/branding/flashtype-logo-primary.svg">
 
     <!-- Favicon & Icons -->
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="alternate icon" href="favicon.ico">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="alternate icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
 
     <!-- Fonts & Stylesheet -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/src/css/main.css">
 </head>
 <body class="dark-theme">
-    <!-- Ambient Liquid Glass Background Lighting -->
-    <div class="ambient-background" aria-hidden="true">
-        <div class="ambient-orb orb-1"></div>
-        <div class="ambient-orb orb-2"></div>
-        <div class="ambient-orb orb-3"></div>
-        <div class="ambient-mesh"></div>
-    </div>
-
-    <!-- Floating Background Particles (Preserved Engine Element) -->
-    <div class="bg-animation" id="bgAnimation" aria-hidden="true"></div>
-
-    <!-- Liquid Glass Navigation Header -->
+    <!-- Top Navigation Bar -->
     <header class="glass-navbar">
         <div class="nav-content">
             <div class="brand" id="brandLogo" title="FlashType Home">
                 <div class="brand-glyph" aria-hidden="true">
-                    <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
-                        <defs>
-                            <linearGradient id="navBoltGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#38bdf8" />
-                                <stop offset="50%" stop-color="#00f0ff" />
-                                <stop offset="100%" stop-color="#a855f7" />
-                            </linearGradient>
-                        </defs>
-                        <rect x="6" y="7" width="52" height="48" rx="14" fill="rgba(56, 189, 248, 0.12)" stroke="var(--accent-primary)" stroke-width="2.5" />
-                        <rect x="11" y="11" width="42" height="40" rx="10" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" fill="none" />
-                        <path d="M 37 6 L 18 31 H 30 L 25 58 L 47 26 H 34 Z" fill="url(#navBoltGrad)" />
+                    <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+                        <rect x="6" y="7" width="52" height="48" rx="12" fill="var(--accent-soft)" stroke="var(--accent-primary)" stroke-width="3" />
+                        <path d="M 37 6 L 18 31 H 30 L 25 58 L 47 26 H 34 Z" fill="var(--accent-primary)" />
                     </svg>
                 </div>
-                <div class="brand-text">
-                    <span class="brand-title"><span class="brand-flash">Flash</span><span class="brand-type">Type</span></span>
-                    <span class="brand-badge" title="Type at the Speed of Thought">⚡ SPEED</span>
-                </div>
+                <span class="brand-title"><span class="brand-flash">Flash</span><span class="brand-type">Type</span></span>
             </div>
 
-            <nav class="nav-links">
-                <button class="nav-btn active" id="navTestBtn">
+            <nav class="nav-links" aria-label="Primary Navigation">
+                <button class="nav-btn active" id="navTestBtn" aria-label="Test">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                     <span>Test</span>
                 </button>
-                <button class="nav-btn" id="navPracticeBtn">
+                <button class="nav-btn" id="navPracticeBtn" aria-label="Practice">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
                     <span>Practice</span>
                 </button>
-                <button class="nav-btn" id="navStatsBtn">
+                <button class="nav-btn" id="navStatsBtn" aria-label="Analytics">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
                     <span>Analytics</span>
                 </button>
-                <button class="nav-btn" id="navLeaderboardBtn">
+                <button class="nav-btn" id="navLeaderboardBtn" aria-label="Leaderboard">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
                     <span>Leaderboard</span>
                 </button>
             </nav>
 
             <div class="nav-actions">
+                <button class="small-pill-btn install-app-btn" id="installAppBtn" style="display: none;" title="Install FlashType App" aria-label="Install FlashType">Install</button>
                 <button class="icon-btn" id="toggleKeyboardQuickBtn" title="Toggle Virtual Keyboard (Alt + K)" aria-label="Toggle Keyboard">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect><line x1="6" y1="8" x2="6.01" y2="8"></line><line x1="10" y1="8" x2="10.01" y2="8"></line><line x1="14" y1="8" x2="14.01" y2="8"></line><line x1="18" y1="8" x2="18.01" y2="8"></line><line x1="6" y1="12" x2="6.01" y2="12"></line><line x1="10" y1="12" x2="10.01" y2="12"></line><line x1="14" y1="12" x2="14.01" y2="12"></line><line x1="18" y1="12" x2="18.01" y2="12"></line><line x1="7" y1="16" x2="17" y2="16"></line></svg>
                 </button>
@@ -115,31 +95,31 @@
     <!-- Main Application Wrapper -->
     <main class="app-main">
         <div class="main-container">
-            <!-- Header Title -->
+            <!-- Workspace Header -->
             <div class="title-container">
                 <h1 class="title"><span class="hero-brand-flash">Flash</span><span class="hero-brand-type">Type</span></h1>
-                <p class="subtitle">Type at the Speed of Thought. <span class="subtitle-badge">Speed Meets Precision</span></p>
+                <p class="subtitle">Type at the Speed of Thought.</p>
             </div>
 
-            <!-- Floating Liquid Glass Config Bar -->
-            <section class="glass-card config-bar-card" id="configBarCard">
+            <!-- Compact Configuration Toolbar -->
+            <section class="glass-card config-bar-card" id="configBarCard" aria-label="Test Configuration">
                 <div class="control-panel">
                     <!-- Mode Selector -->
-                    <div class="pill-group mode-selector">
+                    <div class="pill-group mode-selector" role="group" aria-label="Test Mode">
                         <button class="pill-btn mode-btn active" data-mode="time">
-                            <span class="btn-icon">⏱</span>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                             <span>time</span>
                         </button>
                         <button class="pill-btn mode-btn" data-mode="words">
-                            <span class="btn-icon">📝</span>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"></path><path d="M9 20h6"></path><path d="M12 4v16"></path></svg>
                             <span>words</span>
                         </button>
                         <button class="pill-btn mode-btn" data-mode="quote">
-                            <span class="btn-icon">💬</span>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"></path></svg>
                             <span>quote</span>
                         </button>
                         <button class="pill-btn mode-btn" data-mode="custom">
-                            <span class="btn-icon">✏️</span>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
                             <span>custom</span>
                         </button>
                     </div>
@@ -184,11 +164,11 @@
 
                     <!-- Modifier Toggles -->
                     <div class="pill-group modifier-toggles">
-                        <button class="pill-btn toggle-btn" id="togglePunctuation" title="Toggle punctuation">
+                        <button class="pill-btn toggle-btn" id="togglePunctuation" aria-pressed="false" title="Toggle punctuation">
                             <span class="toggle-symbol">@</span>
                             <span>punctuation</span>
                         </button>
-                        <button class="pill-btn toggle-btn" id="toggleNumbers" title="Toggle numbers">
+                        <button class="pill-btn toggle-btn" id="toggleNumbers" aria-pressed="false" title="Toggle numbers">
                             <span class="toggle-symbol">#</span>
                             <span>numbers</span>
                         </button>
@@ -205,15 +185,16 @@
                 </div>
             </section>
 
-            <!-- Real-time Stats Floating Bar -->
-            <section class="stats-glass-bar" id="statsBar">
+            <!-- Real-time Telemetry Bar (WPM Primary Hierarchy) -->
+            <section class="stats-glass-bar" id="statsBar" aria-label="Live Typing Statistics">
+                <div class="stat-pill stat-primary">
+                    <span class="stat-label">WPM</span>
+                    <span class="stat-value highlight-accent" id="wpm">0</span>
+                </div>
+                <div class="stat-divider" aria-hidden="true"></div>
                 <div class="stat-pill timer-pill">
                     <span class="stat-label">TIME</span>
                     <span class="stat-value" id="timer">00:30</span>
-                </div>
-                <div class="stat-pill">
-                    <span class="stat-label">WPM</span>
-                    <span class="stat-value highlight-accent" id="wpm">0</span>
                 </div>
                 <div class="stat-pill">
                     <span class="stat-label">RAW</span>
@@ -236,6 +217,14 @@
 
             <!-- Typing Interface Section (Main Visual Focus) -->
             <section class="typing-workspace" id="typingWorkspace">
+                <!-- Active Practice Lesson Banner -->
+                <div class="active-practice-banner" id="activePracticeBanner" style="display: none;">
+                    <div class="active-practice-info">
+                        <span class="active-practice-title" id="activePracticeTitle">Lesson Title</span>
+                        <span class="active-practice-skill" id="activePracticeSkill">Goal</span>
+                    </div>
+                    <button class="small-pill-btn" id="exitPracticeBannerBtn" type="button">Exit Practice</button>
+                </div>
                 <div class="typing-glass-surface font-family-jetbrains" id="typingSurface">
                     <!-- Smooth Liquid Caret -->
                     <div class="liquid-caret caret-line" id="liquidCaret" aria-hidden="true"></div>
@@ -249,8 +238,11 @@
                     <textarea 
                         class="typing-input" 
                         id="typingInput" 
+                        aria-label="Typing input area"
                         placeholder="Click here and start typing..."
                         rows="1"
+                        inputmode="text"
+                        enterkeyhint="done"
                         autocomplete="off"
                         autocorrect="off"
                         autocapitalize="off"
@@ -270,19 +262,27 @@
                     </div>
                 </div>
 
-                <!-- Virtual Keyboard Visualization (Optional Toggle) -->
-                <div class="virtual-keyboard-wrapper" id="virtualKeyboardWrapper" style="display: none;">
+                <!-- Live Keyboard Visualizer (Optional Toggle) -->
+                <div class="virtual-keyboard-wrapper vk-size-md" id="virtualKeyboardWrapper" style="display: none;">
                     <div class="virtual-keyboard-header">
-                        <span class="vk-title">Virtual Keyboard & Live Keystroke Heatmap</span>
+                        <div class="vk-title-group">
+                            <span class="vk-title">Live Keyboard Visualizer</span>
+                            <div class="vk-mode-switch pill-group" role="group" aria-label="Keyboard Layout Mode">
+                                <button class="pill-btn sub-btn active" data-kb-mode="compact" type="button">Compact</button>
+                                <button class="pill-btn sub-btn" data-kb-mode="full" type="button">Full</button>
+                            </div>
+                        </div>
                         <div class="vk-actions">
+                            <span class="vk-legend expected-tag">● Next</span>
                             <span class="vk-legend correct-tag">● Correct</span>
                             <span class="vk-legend error-tag">● Mistyped</span>
-                            <button class="vk-toggle-btn" id="closeKeyboardBtn">Hide</button>
+                            <button class="vk-toggle-btn" id="closeKeyboardBtn" type="button">Hide</button>
                         </div>
                     </div>
                     <div class="virtual-keyboard" id="virtualKeyboard">
-                        <!-- Injected by script.js -->
+                        <!-- Injected by virtual-keyboard.js -->
                     </div>
+                    <p class="vk-mobile-note">Note: Mobile virtual keyboards may not report physical key positions.</p>
                 </div>
 
                 <!-- Quick Restart Shortcut & Action -->
@@ -295,6 +295,64 @@
                         <span class="shortcut-tag">Esc</span>
                     </button>
                 </div>
+            </section>
+
+            <!-- Practice & Typing Learning System -->
+            <section class="practice-section glass-card" id="practiceSection" style="display: none;">
+                <div class="card-header">
+                    <div class="header-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                    </div>
+                    <div class="header-text-wrap">
+                        <h3 class="card-title">Practice &amp; Typing Learning</h3>
+                        <p class="card-sub">Structured lessons from beginner to advanced, plus adaptive drills from your local history</p>
+                    </div>
+                    <div class="card-header-actions">
+                        <button class="small-pill-btn" id="practiceStartAdaptiveBtn" type="button">Weak-Key Drill</button>
+                        <button class="small-pill-btn" id="practiceBackToTestBtn" type="button">← Back to Test</button>
+                    </div>
+                </div>
+
+                <!-- Practice Progress Summary -->
+                <div class="records-grid practice-progress-grid">
+                    <div class="record-stat-box">
+                        <span class="record-label">LESSONS COMPLETED</span>
+                        <span class="record-number highlight-accent" id="practiceCompletedCount">0 / 21</span>
+                    </div>
+                    <div class="record-stat-box">
+                        <span class="record-label">BEST PRACTICE WPM</span>
+                        <span class="record-number" id="practiceBestWpm">0 <small>WPM</small></span>
+                    </div>
+                    <div class="record-stat-box">
+                        <span class="record-label">AVG ACCURACY</span>
+                        <span class="record-number" id="practiceAvgAccuracy">100%</span>
+                    </div>
+                    <div class="record-stat-box">
+                        <span class="record-label">PRACTICE SESSIONS</span>
+                        <span class="record-number" id="practiceTotalSessions">0</span>
+                    </div>
+                </div>
+
+                <!-- Adaptive Insight & Practice Mode Selector -->
+                <div class="practice-controls-bar">
+                    <div class="practice-mode-group">
+                        <span class="practice-control-label">Practice Mode:</span>
+                        <div class="pill-group" id="practiceModeControl" role="group" aria-label="Practice Mode">
+                            <button class="pill-btn sub-btn active" data-practice-mode="unlimited" type="button">Unlimited</button>
+                            <button class="pill-btn sub-btn" data-practice-mode="timed" type="button">Timed (60s)</button>
+                            <button class="pill-btn sub-btn" data-practice-mode="accuracy" type="button">Accuracy Focus</button>
+                            <button class="pill-btn sub-btn" data-practice-mode="weak-key" type="button">Weak-Key Drill</button>
+                            <button class="pill-btn sub-btn" data-practice-mode="custom" type="button">Custom</button>
+                        </div>
+                    </div>
+                    <p class="practice-adaptive-note" id="practiceAdaptiveReason">No mistyped key history recorded yet — running balanced warmup drill.</p>
+                </div>
+
+                <!-- 11 Practice Categories -->
+                <div class="practice-categories-strip pill-group" id="practiceCategoryTabs" role="tablist" aria-label="Practice Categories"></div>
+
+                <!-- Lesson Cards Grid -->
+                <div class="practice-lessons-grid" id="practiceLessonsGrid"></div>
             </section>
 
             <!-- Results Section with Interactive WPM Graph & Performance Analytics -->
@@ -323,13 +381,17 @@
                     </div>
                 </div>
 
-                <!-- WPM Performance Graph Container -->
+                <!-- Performance Comparison vs Personal History -->
+                <div class="session-comparison-bar" id="sessionComparisonBar"></div>
+
+                <!-- WPM & Accuracy Performance Graph Container -->
                 <div class="chart-glass-container">
                     <div class="chart-header">
-                        <span class="chart-title">WPM & Error Dynamics Over Time</span>
+                        <span class="chart-title">WPM, Accuracy &amp; Error Dynamics Over Time</span>
                         <div class="chart-legend">
                             <span class="legend-item"><span class="legend-color net-color"></span> Net WPM</span>
                             <span class="legend-item"><span class="legend-color raw-color"></span> Raw WPM</span>
+                            <span class="legend-item"><span class="legend-color acc-color"></span> Accuracy %</span>
                             <span class="legend-item"><span class="legend-color error-color"></span> Error</span>
                         </div>
                     </div>
@@ -366,9 +428,25 @@
                     </div>
                 </div>
 
+                <!-- Error & Fluctuation Analysis -->
+                <div class="error-analysis-box" id="errorAnalysisBox">
+                    <div class="analysis-stat">
+                        <span class="analysis-label">Error Rate</span>
+                        <span class="analysis-value text-error" id="sessionErrorRate">0%</span>
+                    </div>
+                    <div class="analysis-stat">
+                        <span class="analysis-label">Speed Range</span>
+                        <span class="analysis-value" id="sessionFluctuation">—</span>
+                    </div>
+                    <div class="analysis-groups">
+                        <span class="analysis-label">Weak Character Groups</span>
+                        <div class="weak-groups-badges" id="weakGroupsBadges"></div>
+                    </div>
+                </div>
+
                 <!-- Top Mistyped Keys Analysis -->
                 <div class="mistyped-keys-box" id="mistypedKeysBox" style="display: none;">
-                    <span class="mistyped-title">Most Frequent Key Typos:</span>
+                    <span class="mistyped-title">Frequently Mistyped Characters:</span>
                     <div class="mistyped-badges" id="mistypedBadges"></div>
                 </div>
 
@@ -417,12 +495,58 @@
                         <span class="record-number" id="recordAvgWpm">0 <small>WPM</small></span>
                     </div>
                     <div class="record-stat-box">
+                        <span class="record-label">RECENT AVG (5)</span>
+                        <span class="record-number" id="recordRecentAvgWpm">0 <small>WPM</small></span>
+                    </div>
+                    <div class="record-stat-box">
+                        <span class="record-label">TREND</span>
+                        <span class="record-number" id="recordTrend">—</span>
+                    </div>
+                    <div class="record-stat-box">
                         <span class="record-label">PEAK ACCURACY</span>
                         <span class="record-number" id="recordBestAccuracy">100%</span>
                     </div>
                     <div class="record-stat-box">
                         <span class="record-label">TESTS COMPLETED</span>
                         <span class="record-number" id="recordTotalTests">0</span>
+                    </div>
+                </div>
+
+                <!-- History Data Filters -->
+                <div class="history-filters-bar">
+                    <div class="pill-group" id="historyRangeFilters" role="group" aria-label="History Range">
+                        <button class="pill-btn sub-btn active" data-history-range="recent" type="button">Recent (10)</button>
+                        <button class="pill-btn sub-btn" data-history-range="all" type="button">All-Time</button>
+                    </div>
+                    <div class="history-select-filters">
+                        <select id="historyModeFilter" class="glass-select" aria-label="Filter by Mode">
+                            <option value="all">All Modes</option>
+                            <option value="time">Time</option>
+                            <option value="words">Words</option>
+                            <option value="quote">Quote</option>
+                            <option value="custom">Custom</option>
+                        </select>
+                        <select id="historyDiffFilter" class="glass-select" aria-label="Filter by Difficulty">
+                            <option value="all">All Difficulties</option>
+                            <option value="easy">Easy</option>
+                            <option value="medium">Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Historical WPM Trend Chart -->
+                <div class="chart-glass-container history-chart-box">
+                    <div class="chart-header">
+                        <span class="chart-title">Historical WPM &amp; Accuracy Trend</span>
+                        <div class="chart-legend">
+                            <span class="legend-item"><span class="legend-color net-color"></span> Net WPM</span>
+                            <span class="legend-item"><span class="legend-color acc-color"></span> Accuracy %</span>
+                            <span class="legend-item"><span class="legend-color raw-color"></span> Average</span>
+                        </div>
+                    </div>
+                    <div class="canvas-wrapper">
+                        <canvas id="historyTrendCanvas" width="760" height="190"></canvas>
                     </div>
                 </div>
 
@@ -457,10 +581,10 @@
                     </div>
                     <div class="header-text-wrap">
                         <div class="leaderboard-title-line">
-                            <h3 class="leaderboard-title">Local Top 10 High Scores</h3>
-                            <span class="local-storage-badge" title="Stored purely in browser LocalStorage">🔒 Browser Local</span>
+                            <h3 class="leaderboard-title">Local High Scores</h3>
+                            <span class="local-storage-badge" title="Stored locally in browser storage">Local Only</span>
                         </div>
-                        <p class="leaderboard-sub">Scores are saved strictly to your private device storage, not sent to any server</p>
+                        <p class="leaderboard-sub">Saved privately in your browser's local storage.</p>
                     </div>
                 </div>
 
@@ -504,100 +628,481 @@
         </div>
     </footer>
 
-    <!-- Floating Liquid Glass Settings Modal -->
-    <div class="liquid-modal-overlay" id="settingsModal" style="display: none;">
-        <div class="glass-modal-card">
+    <!-- Organized Personalization & Settings Modal -->
+    <div class="liquid-modal-overlay" id="settingsModal" role="dialog" aria-modal="true" aria-label="Preferences and Settings" style="display: none;">
+        <div class="glass-modal-card settings-modal-shell">
             <div class="modal-header">
                 <div class="modal-title-wrap">
                     <div class="modal-icon">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
                     </div>
-                    <h3 class="modal-title">Preferences & Settings</h3>
+                    <h3 class="modal-title">Preferences &amp; Settings</h3>
                 </div>
                 <button class="modal-close-btn" id="closeSettingsBtn" aria-label="Close Settings">✕</button>
             </div>
 
-            <div class="modal-body">
-                <!-- Font Family Selection -->
-                <div class="setting-row">
-                    <div class="setting-info">
-                        <span class="setting-name">Font Family</span>
-                        <span class="setting-desc">Choose typography for the typing area</span>
-                    </div>
-                    <div class="setting-control pill-group" id="fontFamilyControl">
-                        <button class="pill-btn sub-btn active" data-font-family="jetbrains">JetBrains</button>
-                        <button class="pill-btn sub-btn" data-font-family="fira">Fira Code</button>
-                        <button class="pill-btn sub-btn" data-font-family="roboto">Roboto</button>
-                        <button class="pill-btn sub-btn" data-font-family="system">System Mono</button>
-                    </div>
+            <div class="settings-layout">
+                <!-- Category Navigation -->
+                <div class="settings-sidebar" role="tablist" aria-label="Settings Categories">
+                    <button class="settings-tab-btn active" role="tab" aria-selected="true" aria-controls="settingsPanel-appearance" data-settings-tab="appearance" type="button">Appearance</button>
+                    <button class="settings-tab-btn" role="tab" aria-selected="false" aria-controls="settingsPanel-typography" data-settings-tab="typography" type="button">Typography</button>
+                    <button class="settings-tab-btn" role="tab" aria-selected="false" aria-controls="settingsPanel-typing" data-settings-tab="typing" type="button">Typing</button>
+                    <button class="settings-tab-btn" role="tab" aria-selected="false" aria-controls="settingsPanel-sound" data-settings-tab="sound" type="button">Sound</button>
+                    <button class="settings-tab-btn" role="tab" aria-selected="false" aria-controls="settingsPanel-keyboard" data-settings-tab="keyboard" type="button">Keyboard</button>
+                    <button class="settings-tab-btn" role="tab" aria-selected="false" aria-controls="settingsPanel-animation" data-settings-tab="animation" type="button">Animation</button>
+                    <button class="settings-tab-btn" role="tab" aria-selected="false" aria-controls="settingsPanel-general" data-settings-tab="general" type="button">General</button>
+                    <button class="settings-tab-btn" role="tab" aria-selected="false" aria-controls="settingsPanel-data" data-settings-tab="data" type="button">Data</button>
                 </div>
 
-                <!-- Font Size Setting -->
-                <div class="setting-row">
-                    <div class="setting-info">
-                        <span class="setting-name">Font Size</span>
-                        <span class="setting-desc">Adjust the typing text scale</span>
+                <!-- Category Panels -->
+                <div class="settings-content">
+                    <!-- A. Appearance -->
+                    <div class="settings-panel active" id="settingsPanel-appearance" role="tabpanel">
+                        <h4 class="settings-panel-title">Appearance</h4>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <span class="setting-name">Theme</span>
+                                <span class="setting-desc">Switch between Dark, Light, and AMOLED surfaces</span>
+                            </div>
+                            <div class="setting-control pill-group" id="themeSettingGroup">
+                                <button class="pill-btn sub-btn active" id="setDarkThemeBtn" type="button">Dark</button>
+                                <button class="pill-btn sub-btn" id="setLightThemeBtn" type="button">Light</button>
+                                <button class="pill-btn sub-btn" id="setOledThemeBtn" type="button">AMOLED</button>
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <span class="setting-name">Accent Color</span>
+                                <span class="setting-desc">Primary highlight, caret, and chart color</span>
+                            </div>
+                            <div class="setting-control pill-group" id="accentControl">
+                                <button class="pill-btn sub-btn active" data-accent="emerald" type="button">Emerald</button>
+                                <button class="pill-btn sub-btn" data-accent="blue" type="button">Blue</button>
+                                <button class="pill-btn sub-btn" data-accent="amber" type="button">Amber</button>
+                                <button class="pill-btn sub-btn" data-accent="rose" type="button">Rose</button>
+                            </div>
+                        </div>
                     </div>
-                    <div class="setting-control pill-group" id="fontSizeControl">
-                        <button class="pill-btn sub-btn" data-font="sm">Small</button>
-                        <button class="pill-btn sub-btn active" data-font="md">Medium</button>
-                        <button class="pill-btn sub-btn" data-font="lg">Large</button>
-                        <button class="pill-btn sub-btn" data-font="xl">XL</button>
-                    </div>
-                </div>
 
-                <!-- Caret Style Setting -->
-                <div class="setting-row">
-                    <div class="setting-info">
-                        <span class="setting-name">Caret Style</span>
-                        <span class="setting-desc">Choose cursor visual presentation</span>
+                    <!-- B. Typography -->
+                    <div class="settings-panel" id="settingsPanel-typography" role="tabpanel" hidden>
+                        <h4 class="settings-panel-title">Typography</h4>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <span class="setting-name">Font Family</span>
+                                <span class="setting-desc">Monospace typeface for the typing area</span>
+                            </div>
+                            <div class="setting-control pill-group" id="fontFamilyControl">
+                                <button class="pill-btn sub-btn active" data-font-family="jetbrains" type="button">JetBrains</button>
+                                <button class="pill-btn sub-btn" data-font-family="fira" type="button">Fira Code</button>
+                                <button class="pill-btn sub-btn" data-font-family="roboto" type="button">Roboto</button>
+                                <button class="pill-btn sub-btn" data-font-family="system" type="button">System</button>
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <span class="setting-name">Font Size</span>
+                                <span class="setting-desc">Scale of the typing prompt text</span>
+                            </div>
+                            <div class="setting-control pill-group" id="fontSizeControl">
+                                <button class="pill-btn sub-btn" data-font="sm" type="button">Small</button>
+                                <button class="pill-btn sub-btn active" data-font="md" type="button">Medium</button>
+                                <button class="pill-btn sub-btn" data-font="lg" type="button">Large</button>
+                                <button class="pill-btn sub-btn" data-font="xl" type="button">XL</button>
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <span class="setting-name">Line Height</span>
+                                <span class="setting-desc">Vertical spacing between typing lines</span>
+                            </div>
+                            <div class="setting-control pill-group" id="lineHeightControl">
+                                <button class="pill-btn sub-btn" data-line-height="compact" type="button">Compact</button>
+                                <button class="pill-btn sub-btn active" data-line-height="normal" type="button">Normal</button>
+                                <button class="pill-btn sub-btn" data-line-height="relaxed" type="button">Relaxed</button>
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <span class="setting-name">Font Weight</span>
+                                <span class="setting-desc">Stroke thickness of typing characters</span>
+                            </div>
+                            <div class="setting-control pill-group" id="fontWeightControl">
+                                <button class="pill-btn sub-btn active" data-font-weight="400" type="button">Regular</button>
+                                <button class="pill-btn sub-btn" data-font-weight="500" type="button">Medium</button>
+                                <button class="pill-btn sub-btn" data-font-weight="600" type="button">SemiBold</button>
+                            </div>
+                        </div>
                     </div>
-                    <div class="setting-control pill-group" id="caretStyleControl">
-                        <button class="pill-btn sub-btn active" data-caret="line">Line</button>
-                        <button class="pill-btn sub-btn" data-caret="underline">Underline</button>
-                        <button class="pill-btn sub-btn" data-caret="block">Block</button>
-                        <button class="pill-btn sub-btn" data-caret="off">Off</button>
-                    </div>
-                </div>
 
-                <!-- Virtual Keyboard Toggle -->
-                <div class="setting-row">
-                    <div class="setting-info">
-                        <span class="setting-name">Virtual Keyboard</span>
-                        <span class="setting-desc">Display visual keyboard with live keystroke feedback</span>
+                    <!-- C. Typing Experience -->
+                    <div class="settings-panel" id="settingsPanel-typing" role="tabpanel" hidden>
+                        <h4 class="settings-panel-title">Typing Experience</h4>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <span class="setting-name">Caret Style &amp; Visibility</span>
+                                <span class="setting-desc">Cursor shape or hide caret completely</span>
+                            </div>
+                            <div class="setting-control pill-group" id="caretStyleControl">
+                                <button class="pill-btn sub-btn active" data-caret="line" type="button">Line</button>
+                                <button class="pill-btn sub-btn" data-caret="underline" type="button">Underline</button>
+                                <button class="pill-btn sub-btn" data-caret="block" type="button">Block</button>
+                                <button class="pill-btn sub-btn" data-caret="off" type="button">Off</button>
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <span class="setting-name">Typing Highlight</span>
+                                <span class="setting-desc">Color feedback on typed characters</span>
+                            </div>
+                            <div class="setting-control pill-group" id="typingHighlightControl">
+                                <button class="pill-btn sub-btn active" data-highlight="all" type="button">All</button>
+                                <button class="pill-btn sub-btn" data-highlight="errors" type="button">Errors Only</button>
+                                <button class="pill-btn sub-btn" data-highlight="none" type="button">None</button>
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <span class="setting-name">Auto-Scroll</span>
+                                <span class="setting-desc">Automatically scroll text lines as you type</span>
+                            </div>
+                            <div class="setting-control">
+                                <button class="liquid-switch-btn active" id="settingAutoScrollToggle" type="button">
+                                    <span class="switch-label">On</span>
+                                    <div class="switch-track"><div class="switch-thumb"></div></div>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <span class="setting-name">Pause on Blur</span>
+                                <span class="setting-desc">Pause timer when typing box or tab loses focus</span>
+                            </div>
+                            <div class="setting-control">
+                                <button class="liquid-switch-btn active" id="settingPauseOnBlurToggle" type="button">
+                                    <span class="switch-label">On</span>
+                                    <div class="switch-track"><div class="switch-thumb"></div></div>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <span class="setting-name">Focus Mode Dimming</span>
+                                <span class="setting-desc">Dim surrounding navigation while typing</span>
+                            </div>
+                            <div class="setting-control">
+                                <button class="liquid-switch-btn active" id="settingFocusDimmingToggle" type="button">
+                                    <span class="switch-label">On</span>
+                                    <div class="switch-track"><div class="switch-thumb"></div></div>
+                                </button>
+                            </div>
+                        </div>
                     </div>
-                    <div class="setting-control">
-                        <button class="liquid-switch-btn" id="settingKeyboardToggle">
-                            <span class="switch-label">Disabled</span>
-                            <div class="switch-track"><div class="switch-thumb"></div></div>
-                        </button>
-                    </div>
-                </div>
 
-                <!-- Sound Feedback Toggle (Preserved Engine Sound) -->
-                <div class="setting-row">
-                    <div class="setting-info">
-                        <span class="setting-name">Sound Feedback</span>
-                        <span class="setting-desc">Original Web Audio oscillator tones (800Hz / 200Hz)</span>
+                    <!-- D. Sound -->
+                    <div class="settings-panel" id="settingsPanel-sound" role="tabpanel" hidden>
+                        <h4 class="settings-panel-title">Sound</h4>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <span class="setting-name">Sound Feedback</span>
+                                <span class="setting-desc">Enable synthesized Web Audio typing feedback</span>
+                            </div>
+                            <div class="setting-control">
+                                <button class="liquid-switch-btn active" id="settingSoundToggle" type="button">
+                                    <span class="switch-label">Sound On</span>
+                                    <div class="switch-track"><div class="switch-thumb"></div></div>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <span class="setting-name">Sound Profile</span>
+                                <span class="setting-desc" id="soundProfileDesc">Balanced mid-range tactile bump with warm keycap bottom-out.</span>
+                            </div>
+                            <div class="setting-control sound-profile-control">
+                                <select id="soundProfileSelect" class="glass-select" aria-label="Sound Profile">
+                                    <option value="typewriter">Classic Typewriter</option>
+                                    <option value="mechanical-blue">Mechanical Blue</option>
+                                    <option value="mechanical-red">Mechanical Red</option>
+                                    <option value="mechanical-brown" selected>Mechanical Brown</option>
+                                    <option value="mechanical-black">Mechanical Black</option>
+                                    <option value="laptop">Laptop Keyboard</option>
+                                    <option value="membrane">Membrane Keyboard</option>
+                                    <option value="soft">Soft Keyboard</option>
+                                    <option value="silent">Silent Mode</option>
+                                </select>
+                                <button class="small-pill-btn" id="soundPreviewBtn" type="button" title="Preview Sound Profile">▶ Preview</button>
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <span class="setting-name">Master Volume</span>
+                                <span class="setting-desc">Adjust overall typing sound level</span>
+                            </div>
+                            <div class="setting-control sound-volume-control">
+                                <input type="range" id="soundVolumeSlider" class="sound-slider" min="0" max="100" value="70" aria-label="Master Volume">
+                                <span class="sound-volume-value" id="soundVolumeValue">70%</span>
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <span class="setting-name">Key Press Volume</span>
+                                <span class="setting-desc">Adjust key downstroke volume</span>
+                            </div>
+                            <div class="setting-control sound-volume-control">
+                                <input type="range" id="keyPressVolumeSlider" class="sound-slider" min="0" max="100" value="100" aria-label="Key Press Volume">
+                                <span class="sound-volume-value" id="keyPressVolumeValue">100%</span>
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <span class="setting-name">Key Release Volume</span>
+                                <span class="setting-desc">Adjust key upstroke return volume</span>
+                            </div>
+                            <div class="setting-control sound-volume-control">
+                                <input type="range" id="keyReleaseVolumeSlider" class="sound-slider" min="0" max="100" value="55" aria-label="Key Release Volume">
+                                <span class="sound-volume-value" id="keyReleaseVolumeValue">55%</span>
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <span class="setting-name">Special Key Volume</span>
+                                <span class="setting-desc">Adjust Space, Backspace, and Enter volume</span>
+                            </div>
+                            <div class="setting-control sound-volume-control">
+                                <input type="range" id="specialKeyVolumeSlider" class="sound-slider" min="0" max="100" value="90" aria-label="Special Key Volume">
+                                <span class="sound-volume-value" id="specialKeyVolumeValue">90%</span>
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <span class="setting-name">Sound Variation</span>
+                                <span class="setting-desc">Subtle per-keystroke pitch &amp; sample variation</span>
+                            </div>
+                            <div class="setting-control">
+                                <button class="liquid-switch-btn active" id="settingSoundVariationToggle" type="button">
+                                    <span class="switch-label">On</span>
+                                    <div class="switch-track"><div class="switch-thumb"></div></div>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <span class="setting-name">Special Key Sounds</span>
+                                <span class="setting-desc">Toggle individual sound events</span>
+                            </div>
+                            <div class="setting-control pill-group sound-options-group" id="soundOptionsGroup">
+                                <button class="pill-btn sub-btn active" data-sound-option="keypress" type="button">Keypress</button>
+                                <button class="pill-btn sub-btn active" data-sound-option="release" type="button">Release</button>
+                                <button class="pill-btn sub-btn active" data-sound-option="spacebar" type="button">Space</button>
+                                <button class="pill-btn sub-btn active" data-sound-option="backspace" type="button">Backspace</button>
+                                <button class="pill-btn sub-btn active" data-sound-option="enter" type="button">Enter</button>
+                                <button class="pill-btn sub-btn active" data-sound-option="error" type="button">Error</button>
+                                <button class="pill-btn sub-btn active" data-sound-option="completion" type="button">Complete</button>
+                            </div>
+                        </div>
                     </div>
-                    <div class="setting-control">
-                        <button class="liquid-switch-btn active" id="settingSoundToggle">
-                            <span class="switch-label">Sound On</span>
-                            <div class="switch-track"><div class="switch-thumb"></div></div>
-                        </button>
-                    </div>
-                </div>
 
-                <!-- Theme Selection -->
-                <div class="setting-row">
-                    <div class="setting-info">
-                        <span class="setting-name">Visual Theme</span>
-                        <span class="setting-desc">Liquid Glass theme variant</span>
+                    <!-- E. Keyboard -->
+                    <div class="settings-panel" id="settingsPanel-keyboard" role="tabpanel" hidden>
+                        <h4 class="settings-panel-title">Keyboard</h4>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <span class="setting-name">Live Keyboard Visualizer</span>
+                                <span class="setting-desc">Show interactive QWERTY keyboard below workspace</span>
+                            </div>
+                            <div class="setting-control">
+                                <button class="liquid-switch-btn" id="settingKeyboardToggle" type="button">
+                                    <span class="switch-label">Disabled</span>
+                                    <div class="switch-track"><div class="switch-thumb"></div></div>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <span class="setting-name">Keyboard Layout</span>
+                                <span class="setting-desc">Compact 60% or Full layout with Function keys</span>
+                            </div>
+                            <div class="setting-control pill-group" id="keyboardModeControl">
+                                <button class="pill-btn sub-btn active" data-kb-mode="compact" type="button">Compact</button>
+                                <button class="pill-btn sub-btn" data-kb-mode="full" type="button">Full (F1–F12)</button>
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <span class="setting-name">Keyboard Size</span>
+                                <span class="setting-desc">Adjust visualizer keycap proportions</span>
+                            </div>
+                            <div class="setting-control pill-group" id="keyboardSizeControl">
+                                <button class="pill-btn sub-btn" data-kb-size="sm" type="button">Small</button>
+                                <button class="pill-btn sub-btn active" data-kb-size="md" type="button">Medium</button>
+                                <button class="pill-btn sub-btn" data-kb-size="lg" type="button">Large</button>
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <span class="setting-name">Next Key Indicator</span>
+                                <span class="setting-desc">Highlight the next expected key on the visualizer</span>
+                            </div>
+                            <div class="setting-control">
+                                <button class="liquid-switch-btn active" id="settingKeyboardHighlightToggle" type="button">
+                                    <span class="switch-label">On</span>
+                                    <div class="switch-track"><div class="switch-thumb"></div></div>
+                                </button>
+                            </div>
+                        </div>
                     </div>
-                    <div class="setting-control pill-group" id="themeSettingGroup">
-                        <button class="pill-btn sub-btn active" id="setDarkThemeBtn">Dark Glass</button>
-                        <button class="pill-btn sub-btn" id="setLightThemeBtn">Light Glass</button>
-                        <button class="pill-btn sub-btn" id="setOledThemeBtn">AMOLED</button>
+
+                    <!-- F. Animation -->
+                    <div class="settings-panel" id="settingsPanel-animation" role="tabpanel" hidden>
+                        <h4 class="settings-panel-title">Animation</h4>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <span class="setting-name">Animation Intensity</span>
+                                <span class="setting-desc">Control UI transition speed across the app</span>
+                            </div>
+                            <div class="setting-control pill-group" id="animationIntensityControl">
+                                <button class="pill-btn sub-btn active" data-anim-intensity="normal" type="button">Normal</button>
+                                <button class="pill-btn sub-btn" data-anim-intensity="subtle" type="button">Subtle</button>
+                                <button class="pill-btn sub-btn" data-anim-intensity="none" type="button">None</button>
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <span class="setting-name">Reduced Motion</span>
+                                <span class="setting-desc">Minimize motion and keyframe animations</span>
+                            </div>
+                            <div class="setting-control">
+                                <button class="liquid-switch-btn" id="settingReducedMotionToggle" type="button">
+                                    <span class="switch-label">Off</span>
+                                    <div class="switch-track"><div class="switch-thumb"></div></div>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <span class="setting-name">Disable Decorative Effects</span>
+                                <span class="setting-desc">Remove card shadows and caret blink animation</span>
+                            </div>
+                            <div class="setting-control">
+                                <button class="liquid-switch-btn" id="settingDisableEffectsToggle" type="button">
+                                    <span class="switch-label">Off</span>
+                                    <div class="switch-track"><div class="switch-thumb"></div></div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- G. General -->
+                    <div class="settings-panel" id="settingsPanel-general" role="tabpanel" hidden>
+                        <h4 class="settings-panel-title">General Defaults</h4>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <span class="setting-name">Default Test Mode</span>
+                                <span class="setting-desc">Mode loaded automatically on startup</span>
+                            </div>
+                            <div class="setting-control pill-group" id="defaultModeControl">
+                                <button class="pill-btn sub-btn active" data-default-mode="time" type="button">Time</button>
+                                <button class="pill-btn sub-btn" data-default-mode="words" type="button">Words</button>
+                                <button class="pill-btn sub-btn" data-default-mode="quote" type="button">Quote</button>
+                                <button class="pill-btn sub-btn" data-default-mode="custom" type="button">Custom</button>
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <span class="setting-name">Default Duration</span>
+                                <span class="setting-desc">Starting timer duration for Time mode</span>
+                            </div>
+                            <div class="setting-control pill-group" id="defaultTimeControl">
+                                <button class="pill-btn sub-btn" data-default-time="15" type="button">15s</button>
+                                <button class="pill-btn sub-btn active" data-default-time="30" type="button">30s</button>
+                                <button class="pill-btn sub-btn" data-default-time="60" type="button">60s</button>
+                                <button class="pill-btn sub-btn" data-default-time="120" type="button">120s</button>
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <span class="setting-name">Default Difficulty</span>
+                                <span class="setting-desc">Vocabulary complexity loaded on startup</span>
+                            </div>
+                            <div class="setting-control pill-group" id="defaultDiffControl">
+                                <button class="pill-btn sub-btn" data-default-diff="easy" type="button">Easy</button>
+                                <button class="pill-btn sub-btn active" data-default-diff="medium" type="button">Medium</button>
+                                <button class="pill-btn sub-btn" data-default-diff="hard" type="button">Hard</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- H. Data -->
+                    <div class="settings-panel" id="settingsPanel-data" role="tabpanel" hidden>
+                        <div class="settings-panel-header-row">
+                            <h4 class="settings-panel-title">Data &amp; Backup</h4>
+                            <span class="storage-usage-badge" id="storageUsageText">0 KB used</span>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <span class="setting-name">Export Full Backup</span>
+                                <span class="setting-desc">Download history, records, preferences, and practice progress</span>
+                            </div>
+                            <div class="setting-control">
+                                <button class="small-pill-btn" id="exportFullBackupBtn" type="button">Full Backup</button>
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <span class="setting-name">Export Settings Only</span>
+                                <span class="setting-desc">Download your preferences as a JSON file</span>
+                            </div>
+                            <div class="setting-control">
+                                <button class="small-pill-btn" id="exportSettingsBtn" type="button">Export JSON</button>
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <span class="setting-name">Export History</span>
+                                <span class="setting-desc">Download all recorded test results as CSV</span>
+                            </div>
+                            <div class="setting-control">
+                                <button class="small-pill-btn" id="settingsExportHistoryBtn" type="button">Export CSV</button>
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <span class="setting-name">Import Backup</span>
+                                <span class="setting-desc">Validate, preview, and merge or replace from JSON</span>
+                            </div>
+                            <div class="setting-control">
+                                <input type="file" id="importBackupInput" accept=".json,application/json" hidden>
+                                <button class="small-pill-btn" id="importBackupBtn" type="button">Import JSON</button>
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <span class="setting-name">Reset Preferences</span>
+                                <span class="setting-desc">Restore settings to defaults (keeps test history)</span>
+                            </div>
+                            <div class="setting-control">
+                                <button class="small-pill-btn danger-pill" id="resetSettingsBtn" type="button">Reset Defaults</button>
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <span class="setting-name">Clear History</span>
+                                <span class="setting-desc">Delete typing history &amp; leaderboard (keeps preferences &amp; practice)</span>
+                            </div>
+                            <div class="setting-control">
+                                <button class="small-pill-btn danger-pill" id="settingsClearHistoryBtn" type="button">Clear History</button>
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <span class="setting-name">Reset Application Data</span>
+                                <span class="setting-desc">Permanently erase all local history, preferences, and practice progress</span>
+                            </div>
+                            <div class="setting-control">
+                                <button class="small-pill-btn danger-pill" id="resetAllAppDataBtn" type="button">Reset App Data</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -605,7 +1110,7 @@
     </div>
 
     <!-- Custom Practice Text Modal -->
-    <div class="liquid-modal-overlay" id="customModal" style="display: none;">
+    <div class="liquid-modal-overlay" id="customModal" role="dialog" aria-modal="true" aria-label="Custom Practice Text" style="display: none;">
         <div class="glass-modal-card">
             <div class="modal-header">
                 <div class="modal-title-wrap">
@@ -618,7 +1123,7 @@
             </div>
             <div class="modal-body">
                 <p class="modal-desc">Paste or write any custom text you wish to practice:</p>
-                <textarea id="customTextInput" class="glass-textarea" rows="6" placeholder="Paste your practice text here..."></textarea>
+                <textarea id="customTextInput" class="glass-textarea" rows="6" aria-label="Custom practice text" placeholder="Paste your practice text here..."></textarea>
                 <div class="modal-footer">
                     <button class="liquid-btn secondary-btn" id="cancelCustomTextBtn">Cancel</button>
                     <button class="liquid-btn primary-btn" id="saveCustomTextBtn">Apply & Practice</button>
@@ -628,7 +1133,7 @@
     </div>
 
     <!-- Clear History Confirmation Modal -->
-    <div class="liquid-modal-overlay" id="clearHistoryModal" style="display: none;">
+    <div class="liquid-modal-overlay" id="clearHistoryModal" role="dialog" aria-modal="true" aria-label="Clear Local History" style="display: none;">
         <div class="glass-modal-card" style="max-width: 440px;">
             <div class="modal-header">
                 <div class="modal-title-wrap">
@@ -637,7 +1142,7 @@
                     </div>
                     <h3 class="modal-title">Clear Local History?</h3>
                 </div>
-                <button class="modal-close-btn" id="closeClearModalBtn">✕</button>
+                <button class="modal-close-btn" id="closeClearModalBtn" aria-label="Close clear history dialog">✕</button>
             </div>
             <div class="modal-body">
                 <p class="modal-desc">Are you sure you want to delete all personal typing records and history? This action cannot be undone.</p>
@@ -649,12 +1154,64 @@
         </div>
     </div>
 
+    <!-- Backup Preview & Restore Confirmation Modal -->
+    <div class="liquid-modal-overlay" id="restorePreviewModal" role="dialog" aria-modal="true" aria-label="Backup Preview and Restore" style="display: none;">
+        <div class="glass-modal-card" style="max-width: 500px;">
+            <div class="modal-header">
+                <div class="modal-title-wrap">
+                    <h3 class="modal-title">Backup Preview</h3>
+                </div>
+                <button class="modal-close-btn" id="closeRestoreModalBtn" aria-label="Close Restore Modal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="restore-preview-summary" id="restorePreviewSummary"></div>
+                <p class="modal-desc"><strong>Merge</strong> keeps existing records and deduplicates. <strong>Replace</strong> overwrites existing local data with this backup.</p>
+                <div class="modal-footer">
+                    <button class="liquid-btn secondary-btn" id="cancelRestoreBtn" type="button">Cancel</button>
+                    <button class="liquid-btn secondary-btn" id="confirmMergeRestoreBtn" type="button">Merge Data</button>
+                    <button class="liquid-btn primary-btn danger-bg" id="confirmReplaceRestoreBtn" type="button">Replace Existing</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reset All Application Data Confirmation Modal -->
+    <div class="liquid-modal-overlay" id="resetAppDataModal" role="dialog" aria-modal="true" aria-label="Reset All Application Data" style="display: none;">
+        <div class="glass-modal-card" style="max-width: 440px;">
+            <div class="modal-header">
+                <div class="modal-title-wrap">
+                    <h3 class="modal-title">Reset All Application Data?</h3>
+                </div>
+                <button class="modal-close-btn" id="closeResetAppModalBtn" aria-label="Close Reset Modal">✕</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-desc">This will permanently erase all local typing history, leaderboard scores, preferences, and practice progress. This action cannot be undone.</p>
+                <div class="modal-footer">
+                    <button class="liquid-btn secondary-btn" id="cancelResetAppBtn" type="button">Cancel</button>
+                    <button class="liquid-btn primary-btn danger-bg" id="confirmResetAppBtn" type="button">Yes, Reset Everything</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PWA Update Notification Banner -->
+    <div class="pwa-update-banner" id="pwaUpdateBanner" role="status" aria-live="polite" style="display: none;">
+        <span>A new version of FlashType is ready.</span>
+        <div class="pwa-update-actions">
+            <button class="small-pill-btn" id="pwaUpdateDismissBtn" type="button">Later</button>
+            <button class="small-pill-btn pwa-update-btn" id="pwaUpdateNowBtn" type="button">Update Now</button>
+        </div>
+    </div>
+
+    <!-- Screen Reader Live Announcements -->
+    <div class="sr-only" id="srAnnouncements" aria-live="polite" aria-atomic="true"></div>
+
     <!-- Toast Notification -->
     <div class="glass-toast" id="glassToast" role="alert" aria-live="polite">
         <span class="toast-message" id="toastMessage">Result copied to clipboard!</span>
     </div>
 
-    <!-- Application Logic (Preserved Engine + Analytics) -->
-    <script src="script.js"></script>
+    <!-- Application Logic (ES Modules Modular Architecture) -->
+    <script type="module" src="/src/js/main.js"></script>
 </body>
 </html>

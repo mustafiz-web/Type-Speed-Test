@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 48" width="170" height="48">
+  <defs>
+    <linearGradient id="cKeyBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+    <linearGradient id="cBolt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(2, 4) scale(0.625)">
+    <rect x="6" y="7" width="52" height="48" rx="14" fill="url(#cKeyBg)" stroke="#38bdf8" stroke-width="2" />
+    <path d="M 37 6 L 18 31 H 30 L 25 58 L 47 26 H 34 Z" fill="url(#cBolt)" />
+  </g>
+  <text x="46" y="31" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="20" font-weight="800" fill="url(#cBolt)">Flash</text>
+  <text x="100" y="31" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="20" font-weight="600" fill="#f8fafc">Type</text>
+</svg>

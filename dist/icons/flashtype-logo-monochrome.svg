@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" width="240" height="64">
+  <g transform="translate(4, 4) scale(0.875)">
+    <rect x="6" y="7" width="52" height="48" rx="14" fill="none" stroke="currentColor" stroke-width="2.5" />
+    <rect x="11" y="11" width="42" height="38" rx="9" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.4" />
+    <path d="M 37 6 L 18 31 H 30 L 25 58 L 47 26 H 34 Z" fill="currentColor" />
+  </g>
+  <text x="68" y="40" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="30" font-weight="800" fill="currentColor" letter-spacing="-0.03em">Flash</text>
+  <text x="146" y="40" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="30" font-weight="500" fill="currentColor" letter-spacing="-0.03em">Type</text>
+</svg>

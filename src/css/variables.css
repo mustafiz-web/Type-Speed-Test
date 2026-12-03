@@ -1,0 +1,151 @@
+/* ==========================================================================
+   FlashType — Design Tokens & Theme System
+   Restrained editorial palette: Dark (Default), Light, and AMOLED
+   ========================================================================== */
+
+:root {
+    /* Primary Dark Theme */
+    --bg-base: #0b0c10;
+    --surface-1: #12141a;
+    --surface-2: #181b22;
+    --surface-3: #222630;
+    --surface-overlay: rgba(8, 9, 12, 0.78);
+
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.15);
+    --border-focus: rgba(16, 185, 129, 0.55);
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 20px 48px -12px rgba(0, 0, 0, 0.65);
+
+    /* Typography */
+    --text-primary: #f3f4f6;
+    --text-secondary: #a1a7b3;
+    --text-muted: #6b7280;
+    --text-untyped: rgba(243, 244, 246, 0.34);
+
+    /* Restrained Emerald Accent & Feedback */
+    --accent-primary: #10b981;
+    --accent-hover: #34d399;
+    --accent-soft: rgba(16, 185, 129, 0.12);
+    --accent-contrast: #06281e;
+    --correct-color: #34d399;
+    --error-color: #f43f5e;
+    --error-bg: rgba(244, 63, 94, 0.14);
+    --caret-color: #10b981;
+
+    /* Spacing & Radii */
+    --radius-xs: 4px;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-pill: 9999px;
+
+    /* Motion */
+    --transition-fast: 0.14s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Light Theme (Warm Editorial Paper) */
+body.light-theme {
+    --bg-base: #f6f6f3;
+    --surface-1: #ffffff;
+    --surface-2: #efefeb;
+    --surface-3: #e4e4df;
+    --surface-overlay: rgba(15, 23, 42, 0.42);
+
+    --border-subtle: rgba(15, 23, 42, 0.09);
+    --border-strong: rgba(15, 23, 42, 0.16);
+    --border-focus: rgba(5, 150, 105, 0.55);
+
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 6px 20px -6px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 18px 40px -12px rgba(15, 23, 42, 0.14);
+
+    --text-primary: #111827;
+    --text-secondary: #4b5563;
+    --text-muted: #6b7280;
+    --text-untyped: rgba(17, 24, 39, 0.40);
+
+    --accent-primary: #059669;
+    --accent-hover: #047857;
+    --accent-soft: rgba(5, 150, 105, 0.10);
+    --accent-contrast: #ffffff;
+    --correct-color: #059669;
+    --error-color: #e11d48;
+    --error-bg: rgba(225, 29, 72, 0.11);
+    --caret-color: #059669;
+}
+
+/* AMOLED Theme (True Black) */
+body.oled-theme {
+    --bg-base: #000000;
+    --surface-1: #08080a;
+    --surface-2: #111115;
+    --surface-3: #1a1a20;
+    --surface-overlay: rgba(0, 0, 0, 0.85);
+
+    --border-subtle: rgba(255, 255, 255, 0.10);
+    --border-strong: rgba(255, 255, 255, 0.18);
+    --border-focus: rgba(16, 185, 129, 0.65);
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.7);
+    --shadow-md: 0 8px 24px -8px rgba(0, 0, 0, 0.85);
+    --shadow-lg: 0 24px 56px -12px rgba(0, 0, 0, 0.95);
+
+    --text-primary: #ffffff;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+    --text-untyped: rgba(255, 255, 255, 0.30);
+
+    --accent-primary: #10b981;
+    --accent-hover: #34d399;
+    --accent-soft: rgba(16, 185, 129, 0.14);
+    --accent-contrast: #042018;
+    --caret-color: #10b981;
+}
+
+/* Accent Variants */
+body[data-accent="blue"] {
+    --accent-primary: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-soft: rgba(59, 130, 246, 0.14);
+    --accent-contrast: #ffffff;
+    --border-focus: rgba(59, 130, 246, 0.55);
+    --caret-color: #3b82f6;
+}
+body.light-theme[data-accent="blue"] {
+    --accent-primary: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-soft: rgba(37, 99, 235, 0.10);
+}
+
+body[data-accent="amber"] {
+    --accent-primary: #f59e0b;
+    --accent-hover: #fbbf24;
+    --accent-soft: rgba(245, 158, 11, 0.14);
+    --accent-contrast: #1f1400;
+    --border-focus: rgba(245, 158, 11, 0.55);
+    --caret-color: #f59e0b;
+}
+body.light-theme[data-accent="amber"] {
+    --accent-primary: #d97706;
+    --accent-hover: #b45309;
+    --accent-soft: rgba(217, 119, 6, 0.11);
+    --accent-contrast: #ffffff;
+}
+
+body[data-accent="rose"] {
+    --accent-primary: #f43f5e;
+    --accent-hover: #fb7185;
+    --accent-soft: rgba(244, 63, 94, 0.14);
+    --accent-contrast: #ffffff;
+    --border-focus: rgba(244, 63, 94, 0.55);
+    --caret-color: #f43f5e;
+}
+body.light-theme[data-accent="rose"] {
+    --accent-primary: #e11d48;
+    --accent-hover: #be123c;
+    --accent-soft: rgba(225, 29, 72, 0.10);
+}

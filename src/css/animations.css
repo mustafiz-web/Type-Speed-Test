@@ -1,0 +1,69 @@
+/* ==========================================================================
+   FlashType — Keyframe Animations & Reduced Motion
+   ========================================================================== */
+
+@keyframes caretBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes modalSlideUp {
+    from { opacity: 0; transform: translateY(10px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes resultPop {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+body.reduced-motion *,
+body.reduced-motion *::before,
+body.reduced-motion *::after,
+body.anim-none *,
+body.anim-none *::before,
+body.anim-none *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+}
+
+body.anim-subtle *,
+body.anim-subtle *::before,
+body.anim-subtle *::after {
+    transition-duration: 0.08s !important;
+}
+
+body.no-decorative-fx .glass-card,
+body.no-decorative-fx .typing-glass-surface,
+body.no-decorative-fx .glass-modal-card {
+    box-shadow: none !important;
+}
+
+body.no-decorative-fx .liquid-caret {
+    animation: none !important;
+}

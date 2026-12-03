@@ -1,0 +1,229 @@
+/* ==========================================================================
+   FlashType — UI Components
+   ========================================================================== */
+
+/* Card Surface */
+.glass-card {
+    background: var(--surface-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: 24px;
+    transition: border-color var(--transition-smooth);
+}
+
+/* Configuration Toolbar */
+.config-bar-card {
+    padding: 6px 12px;
+    border-radius: var(--radius-md);
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    background: var(--surface-1);
+    border: 1px solid var(--border-subtle);
+    transition: opacity var(--transition-smooth);
+}
+
+.control-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.config-divider {
+    width: 1px;
+    height: 16px;
+    background: var(--border-subtle);
+}
+
+.pill-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.pill-btn, .sub-btn {
+    padding: 5px 9px;
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: transparent;
+    transition: color var(--transition-fast), background-color var(--transition-fast);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+.pill-btn:hover, .sub-btn:hover {
+    color: var(--text-primary);
+    background: var(--surface-2);
+}
+
+.pill-btn.active, .sub-btn.active {
+    color: var(--accent-primary);
+    background: var(--surface-3);
+    font-weight: 600;
+}
+
+.pill-btn:focus-visible,
+.sub-btn:focus-visible,
+.liquid-btn:focus-visible,
+.small-pill-btn:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+}
+
+.toggle-btn.active {
+    color: var(--accent-primary);
+    background: var(--accent-soft);
+}
+
+.toggle-symbol {
+    opacity: 0.7;
+    font-size: 0.78rem;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.sub-selector-container {
+    display: inline-flex;
+    align-items: center;
+}
+
+.sub-options {
+    display: none;
+    align-items: center;
+    gap: 2px;
+}
+
+.sub-options.active {
+    display: inline-flex;
+}
+
+/* Action Buttons */
+.liquid-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.primary-btn {
+    background: var(--accent-primary);
+    color: var(--accent-contrast);
+}
+
+.primary-btn:hover {
+    background: var(--accent-hover);
+}
+
+.primary-btn:active {
+    transform: translateY(1px);
+}
+
+.secondary-btn {
+    background: var(--surface-2);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+}
+
+.secondary-btn:hover {
+    background: var(--surface-3);
+    border-color: var(--border-strong);
+}
+
+.danger-bg {
+    background: var(--error-color) !important;
+    color: #fff !important;
+}
+
+.small-pill-btn {
+    padding: 5px 11px;
+    border-radius: var(--radius-sm);
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: var(--surface-2);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.small-pill-btn:hover {
+    color: var(--text-primary);
+    background: var(--surface-3);
+    border-color: var(--border-strong);
+}
+
+.danger-pill:hover {
+    color: var(--error-color);
+    border-color: rgba(244, 63, 94, 0.4);
+}
+
+/* Toast Notification */
+.glass-toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-lg);
+    border-radius: var(--radius-md);
+    padding: 10px 18px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    z-index: 200;
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.glass-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* PWA Install & Update Banner */
+.install-app-btn {
+    color: var(--accent-primary);
+    border-color: var(--accent-primary);
+    background: var(--accent-soft);
+}
+
+.pwa-update-banner {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    z-index: 190;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-lg);
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    font-size: 0.84rem;
+    color: var(--text-primary);
+}
+
+.pwa-update-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pwa-update-btn {
+    background: var(--accent-primary);
+    color: var(--accent-contrast);
+    border-color: var(--accent-primary);
+}

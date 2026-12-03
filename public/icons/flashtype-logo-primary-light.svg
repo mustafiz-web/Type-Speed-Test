@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" width="320" height="64">
+  <defs>
+    <linearGradient id="plKeyBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+    <linearGradient id="plKeyRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0.3" />
+    </linearGradient>
+    <linearGradient id="plBolt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="50%" stop-color="#0ea5e9" />
+      <stop offset="100%" stop-color="#7c3aed" />
+    </linearGradient>
+  </defs>
+  <!-- Icon Group -->
+  <g transform="translate(4, 4) scale(0.875)">
+    <rect x="6" y="11" width="52" height="46" rx="14" fill="#0f172a" opacity="0.12" />
+    <rect x="6" y="7" width="52" height="48" rx="14" fill="url(#plKeyBg)" stroke="url(#plKeyRim)" stroke-width="2" />
+    <rect x="10" y="10" width="44" height="40" rx="10" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="1.2" />
+    <path d="M 37 6 L 18 31 H 30 L 25 58 L 47 26 H 34 Z" fill="url(#plBolt)" />
+  </g>
+  <!-- Wordmark -->
+  <text x="68" y="38" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="28" font-weight="800" fill="url(#plBolt)" letter-spacing="-0.03em">Flash</text>
+  <text x="142" y="38" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="28" font-weight="600" fill="#0f172a" letter-spacing="-0.03em">Type</text>
+  <text x="69" y="52" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9" font-weight="600" fill="#64748b" letter-spacing="0.14em">SPEED MEETS PRECISION</text>
+</svg>

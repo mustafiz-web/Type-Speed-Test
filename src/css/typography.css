@@ -1,0 +1,89 @@
+/* ==========================================================================
+   FlashType — Typography & Brand Identity
+   ========================================================================== */
+
+/* Monospace Font Families */
+.font-family-jetbrains { font-family: 'JetBrains Mono', monospace; }
+.font-family-fira { font-family: 'Fira Code', monospace; }
+.font-family-roboto { font-family: 'Roboto Mono', monospace; }
+.font-family-system { font-family: 'SF Mono', Menlo, Consolas, Monaco, monospace; }
+
+/* Typing Text Scale */
+.sentence-display.font-size-sm { font-size: 1.15rem; line-height: 2.05; max-height: 138px; }
+.sentence-display.font-size-md { font-size: 1.45rem; line-height: 2.15; max-height: 162px; }
+.sentence-display.font-size-lg { font-size: 1.75rem; line-height: 2.20; max-height: 186px; }
+.sentence-display.font-size-xl { font-size: 2.05rem; line-height: 2.25; max-height: 210px; }
+
+/* Line Height Variants */
+.sentence-display.line-height-compact { line-height: 1.75; }
+.sentence-display.line-height-normal { line-height: 2.15; }
+.sentence-display.line-height-relaxed { line-height: 2.55; max-height: 195px; }
+
+/* Navbar Brand */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+}
+
+.brand-glyph {
+    width: 30px;
+    height: 30px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.brand-title {
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+    display: inline-flex;
+    align-items: center;
+}
+
+.brand-flash {
+    font-weight: 800;
+    color: var(--accent-primary);
+}
+
+.brand-type {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Editorial Workspace Header */
+.title-container {
+    text-align: center;
+    margin: 4px 0 0;
+}
+
+.title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-brand-flash {
+    font-weight: 800;
+    color: var(--accent-primary);
+}
+
+.hero-brand-type {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    letter-spacing: 0.01em;
+}

@@ -1,0 +1,49 @@
+/* ==========================================================================
+   FlashType — Themes & Theme Switcher
+   ========================================================================== */
+
+.theme-toggle {
+    background: transparent;
+    cursor: pointer;
+    padding: 2px;
+    border-radius: var(--radius-pill);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+}
+
+.theme-toggle-track {
+    width: 52px;
+    height: 28px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-pill);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7px;
+    color: var(--text-muted);
+    transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.theme-toggle:hover .theme-toggle-track {
+    border-color: var(--border-strong);
+}
+
+.theme-toggle-ball {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent-primary);
+    transition: transform var(--transition-smooth);
+}
+
+body.light-theme .theme-toggle-ball {
+    transform: translateX(24px);
+}
